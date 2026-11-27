@@ -41,11 +41,11 @@ button{font:inherit;color:inherit}
 /* intro */
 .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--pad);align-items:end;padding:clamp(20px,3vw,44px) var(--pad) clamp(24px,3vw,40px)}
 .intro h1{margin:0;font-weight:400}
-.intro h1 .hi{display:block;color:var(--red);font-size:clamp(96px,15vw,250px);line-height:.86;white-space:nowrap}
-.intro h1 .hi+.hi{margin-left:.9em;color:var(--ink)}
+.intro h1 .hi{display:block;color:var(--red);font-size:clamp(90px,13vw,220px);line-height:1;white-space:nowrap}
+.intro h1 .en{display:block;font-weight:700;font-variation-settings:"wdth" 70;font-size:clamp(24px,2.4vw,36px);text-transform:uppercase;letter-spacing:.04em;margin-top:.3em}
 .intro-text{max-width:30em;padding-bottom:1.2em}
 .intro-text p{margin:0 0 .9em}
-.lead{font-weight:700;font-variation-settings:"wdth" 70;font-size:clamp(34px,3.4vw,52px);line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+.role{font-weight:700;font-size:clamp(22px,2vw,30px);line-height:1.15;letter-spacing:-.01em}
 .small{font-size:14px;color:var(--soft)}
 
 /* film strip */
@@ -180,7 +180,7 @@ button{font:inherit;color:inherit}
   #nav.open{display:flex}
   #nav a{flex-direction:row;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid #d6cfc2;font-size:14px}
   .me .hi{font-size:22px}
-  .intro h1 .hi{font-size:clamp(84px,28vw,140px)}
+  .intro h1 .hi{font-size:clamp(64px,19vw,110px)}
   .table{grid-template-columns:1fr}
   .table .proof{grid-column:1/-1}
   .sheet img{max-height:none}
