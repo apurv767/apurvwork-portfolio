@@ -93,3 +93,25 @@ function filterTo(list){
   cards.forEach(c=>{c.hidden=!list.includes(c.dataset.cat);});
 }
 document.querySelectorAll(".fc[data-go]").forEach(a=>a.addEventListener("click",()=>filterTo(a.dataset.go.split(","))));
+
+// reels: play muted while on screen, tap the label for sound
+const reelVids=[...document.querySelectorAll(".reel video")];
+if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const v=e.target;
+    if(e.isIntersecting){v.play().catch(()=>{});}else{v.pause();}
+  }),{threshold:.6});
+  reelVids.forEach(v=>io.observe(v));
+}
+document.querySelectorAll(".reel .snd").forEach(b=>b.addEventListener("click",()=>{
+  const v=b.parentElement.querySelector("video");
+  const on=v.muted;
+  reelVids.forEach(o=>{o.muted=true;});
+  document.querySelectorAll(".reel .snd").forEach(x=>{x.setAttribute("aria-pressed","false");x.textContent="sound off";});
+  v.muted=!on; if(on){v.play().catch(()=>{});b.setAttribute("aria-pressed","true");b.textContent="sound on";}
+}));
+// only one video with sound at a time
+document.querySelectorAll("video").forEach(v=>v.addEventListener("play",()=>{
+  if(v.muted) return;
+  document.querySelectorAll("video").forEach(o=>{if(o!==v&&!o.muted){o.pause();}});
+}));
