@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 .kicker .line{width:36px;height:2px;background:currentColor}
 .center{text-align:center;justify-content:center}
 .big{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,6.6vw,104px);line-height:.92;letter-spacing:-.01em;margin:0}
-.huge{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(52px,9vw,150px);line-height:.9;margin:0}
+.huge{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(40px,9vw,150px);line-height:.9;margin:0}
 .sub{font-size:18px;color:var(--soft);max-width:30em;margin:18px 0 0}
 .sub.center{margin-inline:auto}
 
