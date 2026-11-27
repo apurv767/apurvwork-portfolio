@@ -366,3 +366,17 @@ button{font:inherit;color:inherit}
 .films figcaption b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(18px,1.6vw,24px)}
 .films figcaption .hi{font-family:var(--hi);text-transform:none;color:var(--red)}
 @media (max-width:720px){.films{grid-template-columns:1fr;margin-top:0}.films .tall{max-width:60%}}
+/* instagram card */
+.reel-ig{position:relative;overflow:hidden;gap:14px}
+.ig-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.ig-top b{display:block;font-size:18px}
+.ig-av{width:46px;height:46px;border-radius:50%;background:var(--haldi);border:2px solid currentColor;overflow:hidden;flex:none}
+.ig-av img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.ig-phone{position:absolute;right:-6%;top:50%;width:52%;transform:translateY(-55%) rotate(7deg);background:var(--ink);border-radius:22px;padding:10px;box-shadow:0 22px 40px -18px rgba(0,0,0,.55);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:14px;overflow:hidden}
+.ig-grid img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.reel-ig:hover .ig-phone{transform:translateY(-58%) rotate(2deg) scale(1.03)}
+.ig-hand{position:relative;z-index:1;font-size:22px;transform:rotate(-4deg);max-width:44%;margin-top:auto}
+.reel-ig .ig-t{position:relative;z-index:1}
+.reel-ig:hover .ig-av{border-color:#fff}
+@media (max-width:720px){.reel-ig{min-height:380px}.ig-phone{width:58%}}
