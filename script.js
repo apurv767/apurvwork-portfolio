@@ -29,7 +29,7 @@ function open(key, start, trigger) {
   if (!set) return;
   opener = trigger;
   vHi.textContent = set.hi;
-  vEn.textContent = `${set.en} — ${set.kind}`;
+  vEn.textContent = set.en;
   vStrip.replaceChildren(...set.items.map((it, i) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -78,3 +78,12 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") show(idx + 1);
   if (e.key === "ArrowLeft") show(idx - 1);
 });
+
+// filter chips
+const chips=[...document.querySelectorAll(".chip")];
+const cards=[...document.querySelectorAll(".card")];
+chips.forEach(ch=>ch.addEventListener("click",()=>{
+  const f=ch.dataset.filter;
+  chips.forEach(c=>{const on=c===ch;c.classList.toggle("on",on);c.setAttribute("aria-pressed",String(on));});
+  cards.forEach(c=>{c.hidden=!(f==="all"||c.dataset.cat===f);});
+}));
