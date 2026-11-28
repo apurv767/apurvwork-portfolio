@@ -115,3 +115,21 @@ document.querySelectorAll("video").forEach(v=>v.addEventListener("play",()=>{
   if(v.muted) return;
   document.querySelectorAll("video").forEach(o=>{if(o!==v&&!o.muted){o.pause();}});
 }));
+
+// keep the address bar clean: in-page links scroll without adding #section,
+// and any shared link with a #section opens at the top
+if (location.hash) {
+  history.replaceState(null, "", location.pathname + location.search);
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  window.scrollTo(0, 0);
+  addEventListener("load", () => window.scrollTo(0, 0));
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const id = a.getAttribute("href").slice(1);
+  const el = id ? document.getElementById(id) : null;
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+});
