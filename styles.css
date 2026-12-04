@@ -380,3 +380,74 @@ button{font:inherit;color:inherit}
 .reel-ig .ig-t{position:relative;z-index:1}
 .reel-ig:hover .ig-av{border-color:#fff}
 @media (max-width:720px){.reel-ig{min-height:380px}.ig-phone{width:58%}}
+
+/* ---- pass: hand-made details, alignment ---- */
+/* kickers: one quiet label style everywhere (rule + number + words) */
+.kicker .line{display:inline-block;width:34px;height:1.5px;background:currentColor;opacity:.7}
+.kicker .hi{font-size:1.25em;letter-spacing:0;color:var(--red);text-transform:none}
+.camera .kicker .hi,.kit .kicker .hi{color:var(--haldi)}
+.contact .kicker .hi{color:#fff}
+/* what I do: left aligned like every other section; Hindi word instead of icons */
+.what .sec-row{display:grid}
+.what .big{max-width:12ch}
+.what .sub{margin:18px 0 0;max-width:34em}
+.fan{justify-content:flex-start}
+.fc-hi{font-family:var(--hi);font-size:40px;line-height:1.1;display:block;margin:-4px 0 14px;opacity:.95}
+.c-red .fc-hi,.c-teal .fc-hi,.c-ink .fc-hi{color:var(--haldi)}
+.c-haldi .fc-hi,.c-pink .fc-hi{color:var(--red)}
+/* process: numbered list on rules, no boxes */
+.t-steps li{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:14px 4px 6px 0}
+.t-steps li::before{content:counter(st, devanagari);font-family:var(--hi);font-size:40px;margin-bottom:6px}
+/* experience as a CV table, full width */
+.cv{margin-top:clamp(56px,7vw,100px)}
+.cv-head{display:flex;align-items:baseline;gap:18px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.cv-head h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3vw,44px);line-height:1;margin:0}
+.cv-head .hand{font-size:22px;color:var(--red);transform:rotate(-2deg)}
+.cv-list{list-style:none;margin:0;padding:0}
+.cv-list li{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1.2fr) minmax(0,1fr);gap:8px var(--pad);align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
+.cv-when{font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--soft);text-transform:uppercase}
+.cv-what b{display:block;font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(20px,1.8vw,26px);line-height:1}
+.cv-what span{display:block;margin-top:4px;font-weight:600}
+.cv-where{color:var(--soft)}
+.cv-list li:first-child .cv-what b{color:var(--red)}
+/* toolkit heading: two clean lines, note sits below */
+.kit .big{font-size:clamp(40px,5.2vw,84px)}
+.kit-head .hand{margin-top:22px}
+/* contact: two columns so the right side isn't empty */
+.ct-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--pad);align-items:end}
+.open{border-top:2px solid #fff;padding-top:16px}
+.open-k{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.open ul{list-style:none;margin:10px 0 0;padding:0}
+.open li{font-weight:600;font-size:18px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.open .hand{font-size:24px;margin:14px 0 0;transform:rotate(-2deg);display:inline-block}
+@media (max-width:1000px){
+  .ct-grid{grid-template-columns:1fr}
+  .cv-list li{grid-template-columns:minmax(0,11em) minmax(0,1fr)}
+  .cv-where{grid-column:2}
+}
+@media (max-width:720px){
+  .cv-list li{grid-template-columns:1fr;gap:4px}
+  .cv-where{grid-column:auto}
+  /* what I do: swipeable row instead of five tall stacked cards */
+  .fan{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--pad));padding:6px var(--pad) 18px;gap:12px;scrollbar-width:none}
+  .fan::-webkit-scrollbar{display:none}
+  .fc{flex:0 0 78%;scroll-snap-align:start;min-height:0}
+}
+.haldi-u{background:linear-gradient(transparent 58%,var(--haldi) 58% 86%,transparent 86%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em}
+.ct-grid .mail{font-size:clamp(20px,3.1vw,46px)}
+@media (max-width:720px){.cv-head{flex-wrap:wrap;gap:4px 14px}.cv-head .hand{font-size:19px}}
+@media (max-width:720px){
+  .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--pad));padding:0 var(--pad) 8px;gap:10px;scrollbar-width:none}
+  .reels::-webkit-scrollbar{display:none}
+  .reel{flex:0 0 62%;scroll-snap-align:start}
+  .reel-ig{min-height:420px}
+  .ig-phone{top:auto;bottom:90px;transform:rotate(7deg);width:56%}
+  .reel-ig:hover .ig-phone{transform:rotate(2deg) scale(1.03)}
+}
+.kicker{display:block}
+.kicker .line{vertical-align:middle;margin-right:12px;position:relative;top:-1px}
+.kicker .hi{margin-left:6px}
+@media (max-width:720px){.fan,.reels{scroll-padding-inline:var(--pad)}}
+.what .sub{margin-top:26px}
+.kit-head .hand{margin-top:30px}
+.t-steps li::before{font-size:52px;line-height:1}
